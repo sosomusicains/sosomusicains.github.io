@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome | sosomusicains</title>
+  <meta name="description" content="sosomusicains의 GitHub Pages Welcome 페이지입니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#">sosomusicains</a>
+    <nav class="nav-actions">
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#projects">Projects</a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="테마 전환" title="테마 전환">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="badge">👋 Welcome to my space</p>
+      <h1>
+        안녕하세요,<br />
+        <span class="accent">sosomusicains</span> 입니다.
+      </h1>
+      <p class="subtitle">
+        GitHub Pages로 호스팅되는 개인 Welcome 페이지입니다.<br />
+        앞으로 진행하는 프로젝트, 기록, 그리고 아이디어를 이곳에 차곡차곡 채워 나갈 예정입니다.
+      </p>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="https://github.com/sosomusicains" target="_blank" rel="noopener noreferrer">
+          GitHub 프로필 보기
+        </a>
+        <a class="btn btn-secondary" href="#projects">
+          둘러보기
+        </a>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2>About</h2>
+      <div class="card">
+        <p>
+          이 페이지는 <code>https://sosomusicains.github.io</code>에서 바로 접속할 수 있도록 구성되었습니다.
+          <code>index.html</code>과 <code>styles.css</code> 파일을 수정하여 소개 문구, 연락처, 포트폴리오 등을 자유롭게 커스터마이징할 수 있습니다.
+        </p>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <div class="grid">
+        <article class="card project-card">
+          <span class="tag">Coming Soon</span>
+          <h3>첫 번째 프로젝트</h3>
+          <p>새로운 프로젝트가 준비되면 이곳에 소개와 링크를 추가해 보세요.</p>
+        </article>
+        <article class="card project-card">
+          <span class="tag">Notes</span>
+          <h3>기록 &amp; 아카이브</h3>
+          <p>작업 노트, 실험 기록, 관심 있는 주제들을 정리하는 공간입니다.</p>
+        </article>
+        <article class="card project-card">
+          <span class="tag">Links</span>
+          <h3>연결하기</h3>
+          <p>
+            GitHub:
+            <a href="https://github.com/sosomusicains" target="_blank" rel="noopener noreferrer">@sosomusicains</a>
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> sosomusicains. Hosted on GitHub Pages.</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+
+    const savedTheme = localStorage.getItem("theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const initialTheme = savedTheme || (prefersDark ? "dark" : "light");
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      themeIcon.textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+
+    applyTheme(initialTheme);
+
+    toggleBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      localStorage.setItem("theme", next);
+      applyTheme(next);
+    });
+  </script>
+</body>
+</html>
